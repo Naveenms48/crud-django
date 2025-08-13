@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+</head>
+<body>
+    <h1>Edit - Django</h1>
+    <form action="{% url 'edit' crud.pk %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ crud.Name }}">
+        <input type="number" name="age" value="{{ crud.Age }}">
+        <input type="text" name="phone" value="{{ crud.Phone }}">
+        <input type="text" name="location" value="{{ crud.Location }}">
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>
